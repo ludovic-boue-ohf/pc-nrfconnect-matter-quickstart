@@ -11,7 +11,7 @@ usage() {
     echo "Options:"
     echo "  -h, --help              Show this help message"
     echo "  -s, --sample SAMPLE     Build only specific sample (can be used multiple times)"
-    echo "                          Options: lock, light_bulb, contact_sensor, temperature_sensor, weather_station"
+    echo "                          Options: lock, light_bulb, contact_sensor, temperature_sensor, thermostat, weather_station"
     echo "  -b, --board BOARD       Build only for specific board (can be used multiple times)"
     echo "                          Options: nrf52840dk, nrf5340dk, nrf54l15dk, nrf54l15tag, nrf54lm20dk, thingy53"
     echo "  -d, --dry-run           Show what would be built without building"
@@ -119,6 +119,11 @@ declare -a SAMPLE_BOARDS=(
     "contact_sensor:samples/matter/contact_sensor:nrf5340dk:nrf5340dk/nrf5340/cpuapp:nrf5340:1:"
     "contact_sensor:samples/matter/contact_sensor:nrf54l15dk:nrf54l15dk/nrf54l15/cpuapp:nrf54l15:0:"
     "contact_sensor:samples/matter/contact_sensor:nrf54lm20dk:nrf54lm20dk/nrf54lm20a/cpuapp:nrf54lm20:0:"
+    # thermostat
+    "thermostat:samples/matter/thermostat:nrf52840dk:nrf52840dk/nrf52840:nrf52840:0:"
+    "thermostat:samples/matter/thermostat:nrf5340dk:nrf5340dk/nrf5340/cpuapp:nrf5340:1:"
+    "thermostat:samples/matter/thermostat:nrf54l15dk:nrf54l15dk/nrf54l15/cpuapp:nrf54l15:0:"
+    "thermostat:samples/matter/thermostat:nrf54lm20dk:nrf54lm20dk/nrf54lm20a/cpuapp:nrf54lm20:0:"
     # temperature_sensor (includes nrf54l15tag)
     "temperature_sensor:samples/matter/temperature_sensor:nrf52840dk:nrf52840dk/nrf52840:nrf52840:0:"
     "temperature_sensor:samples/matter/temperature_sensor:nrf5340dk:nrf5340dk/nrf5340/cpuapp:nrf5340:1:"

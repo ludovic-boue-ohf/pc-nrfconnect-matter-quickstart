@@ -361,6 +361,67 @@ export const controllingConfig: ControllingConfig[] = [
             },
         ],
     },
+    {
+        name: 'Matter Thermostat',
+        controllingGuide: [
+            {
+                name: 'Apple Home',
+                // TODO: placeholder video from the temperature sensor sample; replace with a thermostat recording.
+                video: '../resources/ecosystems/Apple/usage/apple_temperature_sensor_usage.mp4',
+                videoDeviceName: 'Temperature',
+                guide: [
+                    'Open the **Apple Home** app.',
+                    'Navigate to the room that contains the device that was previously paired.',
+                    'Tap the thermostat tile with the name you assigned during commissioning to open detailed view.',
+                    'Observe the current temperature reported by the device.',
+                    'Change the mode, for example to **Heat** or **Cool**.',
+                    'Drag the slider to change the target temperature.\n&nbsp;  \nThe thermostat sample uses a simulated temperature sensor, so the current temperature does not follow the target temperature.',
+                ],
+            },
+            {
+                name: 'SmartThings',
+                // TODO: placeholder video from the temperature sensor sample; replace with a thermostat recording.
+                video: '../resources/ecosystems/SmartThings/usage/smartthings_temp_usage.mp4',
+                videoDeviceName: 'Temperature sensor',
+                guide: [
+                    'Open the **SmartThings** app.',
+                    'Go to the **Devices** page.',
+                    'Tap the thermostat device tile to open detailed view.',
+                    'Observe the current temperature reported by the device.',
+                    'Change the thermostat mode, for example to **Heat** or **Cool**.',
+                    'Change the heating or cooling setpoint.\n&nbsp;  \nThe thermostat sample uses a simulated temperature sensor, so the current temperature does not follow the setpoint.',
+                ],
+            },
+            {
+                name: 'Amazon Alexa',
+                // TODO: placeholder video from the temperature sensor sample; replace with a thermostat recording.
+                video: '../resources/ecosystems/Amazon/usage/alexa_temp_usage.mp4',
+                videoDeviceName: 'Temperature sensor',
+                guide: [
+                    'Open the **Amazon Alexa** app.',
+                    'Go to the **Devices** page.',
+                    'Tap the thermostat tile to open detailed view.',
+                    'Observe the current temperature reported by the device.',
+                    'Change the mode, for example to **Heat** or **Cool**.',
+                    'Use **+** and **-** to change the target temperature.\n&nbsp;  \nThe thermostat sample uses a simulated temperature sensor, so the current temperature does not follow the target temperature.',
+                ],
+            },
+            {
+                name: 'Google Home',
+                // TODO: placeholder video from the temperature sensor sample; replace with a thermostat recording.
+                video: '../resources/ecosystems/Google/usage/google_temp_usage.mp4',
+                videoDeviceName: 'Temperature Sensor',
+                guide: [
+                    'Open the **Google Home** app.',
+                    'Go to the **Devices** page.',
+                    'Tap the thermostat tile to open detailed view.',
+                    'Observe the current temperature reported by the device.',
+                    'Change the mode, for example to **Heat** or **Cool**.',
+                    'Use **+** and **-** to change the target temperature.\n&nbsp;  \nThe thermostat sample uses a simulated temperature sensor, so the current temperature does not follow the target temperature.',
+                ],
+            },
+        ],
+    },
 ];
 
 export const getSelectedControllingGuide = (

@@ -111,6 +111,24 @@ const programConfig = [
             },
         ],
     },
+    {
+        name: 'Matter Thermostat',
+        type: 'jlink',
+        documentation: {
+            label: 'Matter Thermostat',
+            href: 'https://nrfconnectdocs.nordicsemi.com/addons/ncs-matter/latest/samples/thermostat/README.html',
+        },
+        firmware: [
+            {
+                core: 'Application',
+                file: 'nrf52840/nrf52840dk_thermostat.hex',
+                link: {
+                    label: 'Matter Thermostat',
+                    href: 'https://nrfconnectdocs.nordicsemi.com/addons/ncs-matter/latest/samples/thermostat/README.html',
+                },
+            },
+        ],
+    },
 ] as Choice[];
 
 const verifyConfig = [
@@ -137,6 +155,13 @@ const verifyConfig = [
     },
     {
         ref: 'Matter Contact Sensor',
+        config: {
+            vComIndex: 0,
+            regex: /(Using nRF Connect SDK[\s\S]*Init CHIP stack[\s\S]*Device Configuration:[\s\S]*Setup Discriminator \(0xFFFF for UNKNOWN\/ERROR\): 3840 \(0xF00\))/,
+        },
+    },
+    {
+        ref: 'Matter Thermostat',
         config: {
             vComIndex: 0,
             regex: /(Using nRF Connect SDK[\s\S]*Init CHIP stack[\s\S]*Device Configuration:[\s\S]*Setup Discriminator \(0xFFFF for UNKNOWN\/ERROR\): 3840 \(0xF00\))/,

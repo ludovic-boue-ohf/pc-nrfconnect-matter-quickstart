@@ -169,6 +169,12 @@ export const sampleCommonConfig = [
             'This sample demonstrates the usage of the Matter application layer to create a contact sensor device.',
         sampleSource: 'nrf/samples/matter/contact_sensor',
     },
+    {
+        ref: 'Matter Thermostat',
+        description:
+            'This sample demonstrates the usage of the Matter application layer to create a thermostat device.',
+        sampleSource: 'nrf/samples/matter/thermostat',
+    },
 ];
 
 export const appsCommonConfig = [

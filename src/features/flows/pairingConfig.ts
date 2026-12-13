@@ -347,6 +347,55 @@ export const pairingConfig: PairingConfig[] = [
             },
         ],
     },
+    {
+        name: 'Matter Thermostat',
+        factoryData: path.resolve(
+            __dirname,
+            '../resources/devices/factory_data/thermostat.hex'
+        ),
+        autoAdvertise: true,
+        pairingGuide: [
+            {
+                name: 'Apple Home',
+                // TODO: placeholder video from the temperature sensor sample; replace with a thermostat recording.
+                video: '../resources/ecosystems/Apple/adding_device/apple_pairing_temperature.mp4',
+                qrcodeStep: 4,
+                guide: [...appleHomeGuideStartBase, ...appleHomeGuideEndBase],
+            },
+            {
+                name: 'SmartThings',
+                // TODO: placeholder video from the temperature sensor sample; replace with a thermostat recording.
+                video: '../resources/ecosystems/SmartThings/adding_device/smartthings_temperature.mp4',
+                qrcodeStep: 6,
+                guide: [
+                    ...smartThingsGuideStartBase,
+                    ...smartThingsGuideEndBase,
+                ],
+            },
+            {
+                name: 'Amazon Alexa',
+                // TODO: placeholder video from the temperature sensor sample; replace with a thermostat recording.
+                video: '../resources/ecosystems/Amazon/adding_device/alexa_temperature.mp4',
+                qrcodeStep: 6,
+                guide: [
+                    ...amazonAlexaGuideStartBase,
+                    ...amazonAlexaGuideEndBase,
+                ],
+            },
+            {
+                name: 'Google Home',
+                // TODO: placeholder video from the temperature sensor sample; replace with a thermostat recording.
+                video: '../resources/ecosystems/Google/adding_device/google_temperature.mp4',
+                qrcodeStep: 5,
+                guide: [
+                    ...googleHomeGuideStartBase,
+                    'Select a location for the device, set the name, and tap **Next**.',
+                    'Create a unique name for the device and tap **Next**.',
+                    ...googleHomeGuideEndBase,
+                ],
+            },
+        ],
+    },
 ];
 
 export const getSelectedPairingGuide = (
