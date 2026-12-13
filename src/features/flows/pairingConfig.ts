@@ -13,7 +13,8 @@ import path from 'path';
 interface PairingEcosystem {
     name: string;
     guide: string[];
-    video: string;
+    /** Omit when no pairing video is available. */
+    video?: string;
     qrcodeStep: number;
 }
 
@@ -94,6 +95,31 @@ const googleHomeGuideStartBase = [
 
 const googleHomeGuideEndBase = String([]);
 
+const homeAssistantGuideStartBase = [
+    'Open the **Home Assistant** app.',
+    'Go to **Settings** > **Devices & services**.',
+    'Open the **Devices** tab and tap **Add device**.',
+    'Tap **Add Matter device**.',
+    "When asked whether the device is already added to another controller, tap **No, it's new.**",
+    'Scan the QR code shown below.\n&nbsp;  \nYou can also choose to enter the manual pairing code instead.',
+    'If a prompt about the device not being certified appears, confirm that you want to continue.',
+    'Wait for the device to be added.\n&nbsp;  \nWhen pairing is complete, the device page opens in Home Assistant.',
+];
+
+const homeAssistantGuideEndBase = [
+    'Optionally, rename the device and assign it to an area.',
+];
+
+const homeAssistantPairingGuide = (extraSteps: string[] = []) => ({
+    name: 'Home Assistant',
+    qrcodeStep: 6,
+    guide: [
+        ...homeAssistantGuideStartBase,
+        ...extraSteps,
+        ...homeAssistantGuideEndBase,
+    ],
+});
+
 export const pairingConfig: PairingConfig[] = [
     {
         name: 'Matter Door Lock',
@@ -146,6 +172,7 @@ export const pairingConfig: PairingConfig[] = [
                 ],
                 video: '../resources/ecosystems/Google/adding_device/google_lock.mp4',
             },
+            homeAssistantPairingGuide(),
         ],
     },
     {
@@ -191,6 +218,7 @@ export const pairingConfig: PairingConfig[] = [
                 ],
                 video: '../resources/ecosystems/Google/adding_device/google_bulb.mp4',
             },
+            homeAssistantPairingGuide(),
         ],
     },
     {
@@ -251,6 +279,9 @@ export const pairingConfig: PairingConfig[] = [
                 ],
                 video: '../resources/ecosystems/Google/adding_device/google_ws.mp4',
             },
+            homeAssistantPairingGuide([
+                'Check that the device page lists the **Temperature**, **Humidity**, and **Pressure** sensors of the Matter Weather Station.',
+            ]),
         ],
     },
     {
@@ -296,6 +327,7 @@ export const pairingConfig: PairingConfig[] = [
                 ],
                 video: '../resources/ecosystems/Google/adding_device/google_temperature.mp4',
             },
+            homeAssistantPairingGuide(),
         ],
     },
     {
@@ -345,6 +377,7 @@ export const pairingConfig: PairingConfig[] = [
                 ],
                 video: '../resources/ecosystems/Google/adding_device/google_contact.mp4',
             },
+            homeAssistantPairingGuide(),
         ],
     },
 ];

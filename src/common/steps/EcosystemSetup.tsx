@@ -19,11 +19,14 @@ const EcosystemSetupStep = () => {
         <Main>
             <Main.Content
                 heading={`Set up requirements for ${ecosystem?.name}`}
-                subHeading={`Complete the following steps to set up ${ecosystem?.hubName} for ${ecosystem?.name}:`}
+                subHeading={
+                    ecosystem?.setupSubHeading ??
+                    `Complete the following steps to set up ${ecosystem?.hubName} for ${ecosystem?.name}:`
+                }
             >
                 <Guide
                     steps={ecosystem?.setupManual}
-                    mediaSrc={ecosystem?.setupVideo}
+                    mediaSrc={ecosystem?.setupVideo ?? ''}
                 />
             </Main.Content>
             <Main.Footer>

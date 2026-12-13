@@ -10,15 +10,22 @@ export interface EcosystemConfig {
     appManual: string;
     pairingManual: string;
     hubManual: string;
-    hubImage: string;
+    /** Omit when no picture of a reference hub is available. */
+    hubImage?: string;
     hubName: string;
+    /** Overrides the default hub requirement text, e.g. for ecosystems without a single reference hub. */
+    hubDescription?: string;
     appImage: string[];
     appImageAlt: string[];
     appSystemSupport: string;
-    setupVideo: string;
+    /** Omit when no setup video is available. */
+    setupVideo?: string;
+    /** Overrides the default sub-heading of the setup step. */
+    setupSubHeading?: string;
     setupManual: string[];
     supportedDeviceTypes: string[];
-    ecosystemVersion: string;
+    /** App version the videos were recorded with. Omit when the ecosystem has no videos. */
+    ecosystemVersion?: string;
 }
 
 let selectedEcosystem: EcosystemConfig;
@@ -190,6 +197,37 @@ export const ecosystemConfig: EcosystemConfig[] = [
             'Matter Contact Sensor',
         ],
         ecosystemVersion: '1.8.34.21',
+    },
+    {
+        name: 'Home Assistant',
+        description: 'Home Assistant',
+        appManual: 'https://companion.home-assistant.io/',
+        pairingManual:
+            'https://www.home-assistant.io/integrations/matter/#adding-a-matter-device-to-home-assistant',
+        hubManual: 'https://www.home-assistant.io/integrations/thread/',
+        hubName: 'Home Assistant server',
+        hubDescription:
+            'You need a **Home Assistant** installation with the **Matter** integration and access to a Thread Border Router. The Thread Border Router can be a Thread radio used with the **OpenThread Border Router** add-on (for example, **Home Assistant Connect ZBT-2**), or an existing Thread Border Router from another ecosystem.',
+        appImage: [],
+        appImageAlt: [],
+        appSystemSupport: 'Android and iOS systems',
+        setupSubHeading:
+            'Complete the following steps to prepare Home Assistant for Matter over Thread devices:',
+        setupManual: [
+            'Make sure your **Home Assistant** installation is running and that you can access it from the **Home Assistant** app on your smartphone.',
+            'Make sure Home Assistant has access to a Thread Border Router.\n&nbsp;  \nYou can use a Thread radio (for example, **Home Assistant Connect ZBT-2**) with the **OpenThread Border Router** add-on, or an existing Thread Border Router from another ecosystem.',
+            'In Home Assistant, go to **Settings** > **Devices & services** and add the **Matter** integration.\n&nbsp;  \nOn Home Assistant OS, this also installs the **Matter Server** add-on.',
+            'Go to **Settings** > **Devices & services** > **Thread** and check that your Thread network is listed as the preferred network.',
+            'Share the Thread network credentials with your smartphone.\n&nbsp;  \nOn Android, use **Send credentials to phone** in the **Thread** panel. On iOS, sync the Thread credentials from the **Home Assistant** app settings.',
+            'Make sure Bluetooth is enabled on your smartphone and that the smartphone is connected to the same network as Home Assistant.',
+        ],
+        supportedDeviceTypes: [
+            'Matter Door Lock',
+            'Matter Light Bulb',
+            'Matter Temperature Sensor',
+            'Matter Weather Station',
+            'Matter Contact Sensor',
+        ],
     },
 ];
 

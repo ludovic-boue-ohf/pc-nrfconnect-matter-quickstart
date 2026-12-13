@@ -50,6 +50,7 @@ describe('Resource Links Validation', () => {
 
             controllingConfig.forEach(config => {
                 config.controllingGuide.forEach(guide => {
+                    if (!guide.video) return;
                     if (!fileExists(path.join(__dirname, guide.video))) {
                         missingVideos.push(
                             `${config.name} - ${guide.name}: ${guide.video}`
@@ -67,6 +68,7 @@ describe('Resource Links Validation', () => {
             const missingImages: string[] = [];
 
             ecosystemConfig.forEach(ecosystem => {
+                if (!ecosystem.hubImage) return;
                 if (!fileExists(path.join(__dirname, ecosystem.hubImage))) {
                     missingImages.push(
                         `${ecosystem.name} - hubImage: ${ecosystem.hubImage}`
@@ -97,6 +99,7 @@ describe('Resource Links Validation', () => {
             const missingVideos: string[] = [];
 
             ecosystemConfig.forEach(ecosystem => {
+                if (!ecosystem.setupVideo) return;
                 if (!fileExists(path.join(__dirname, ecosystem.setupVideo))) {
                     missingVideos.push(
                         `${ecosystem.name} - setupVideo: ${path.join(
@@ -111,6 +114,40 @@ describe('Resource Links Validation', () => {
             });
 
             expect(missingVideos).toEqual([]);
+        });
+    });
+
+    describe('Ecosystem guide coverage', () => {
+        it('should have pairing and controlling guides for every supported device type', () => {
+            const missingGuides: string[] = [];
+
+            ecosystemConfig.forEach(ecosystem => {
+                ecosystem.supportedDeviceTypes.forEach(deviceType => {
+                    const pairing = pairingConfig
+                        .find(config => config.name === deviceType)
+                        ?.pairingGuide.find(
+                            guide => guide.name === ecosystem.name
+                        );
+                    if (!pairing) {
+                        missingGuides.push(
+                            `${ecosystem.name} - ${deviceType}: pairing guide`
+                        );
+                    }
+
+                    const controlling = controllingConfig
+                        .find(config => config.name === deviceType)
+                        ?.controllingGuide.find(
+                            guide => guide.name === ecosystem.name
+                        );
+                    if (!controlling) {
+                        missingGuides.push(
+                            `${ecosystem.name} - ${deviceType}: controlling guide`
+                        );
+                    }
+                });
+            });
+
+            expect(missingGuides).toEqual([]);
         });
     });
 
@@ -152,6 +189,7 @@ describe('Resource Links Validation', () => {
 
             pairingConfig.forEach(config => {
                 config.pairingGuide.forEach(guide => {
+                    if (!guide.video) return;
                     if (
                         !fileExists(
                             path.join(

@@ -11,8 +11,10 @@
 interface ControllingEcosystem {
     name: string;
     guide: string[];
-    video: string;
-    videoDeviceName: string;
+    /** Omit when no usage video is available. */
+    video?: string;
+    /** Device name shown in the video. Omit together with `video`. */
+    videoDeviceName?: string;
 }
 
 export interface ControllingConfig {
@@ -39,6 +41,11 @@ const replaceTemplateVars = (text: string, params: HardwareParams): string => {
     }
     return result;
 };
+
+const homeAssistantOpenDeviceSteps = [
+    'Open the **Home Assistant** app.',
+    'Go to **Settings** > **Devices & services** and open the **Devices** tab.',
+];
 
 export const controllingConfig: ControllingConfig[] = [
     {
@@ -106,6 +113,18 @@ export const controllingConfig: ControllingConfig[] = [
                 ],
                 video: '../resources/ecosystems/Google/usage/google_lock_usage.mp4',
                 videoDeviceName: 'Living Room device',
+            },
+            {
+                name: 'Home Assistant',
+                guide: [
+                    ...homeAssistantOpenDeviceSteps,
+                    'Tap the Matter Door Lock device that was previously paired to open the device page.',
+                    'Tap the lock entity to open its detailed view.',
+                    'Tap **Unlock** to unlock the Matter Door Lock.',
+                    `Observe that **{LED}** turns off.`,
+                    'Tap **Lock** to lock the Matter Door Lock.',
+                    `Observe that **{LED}** turns on.`,
+                ],
             },
         ],
     },
@@ -177,6 +196,20 @@ export const controllingConfig: ControllingConfig[] = [
                 video: '../resources/ecosystems/Google/usage/google_bulb_usage.mp4',
                 videoDeviceName: 'Living Room device',
             },
+            {
+                name: 'Home Assistant',
+                guide: [
+                    ...homeAssistantOpenDeviceSteps,
+                    'Tap the Matter Light Bulb device that was previously paired to open the device page.',
+                    'Tap the light entity to open its detailed view.',
+                    'Tap the toggle to turn on the Matter Light Bulb.',
+                    `Observe that **{LED}** turns on.`,
+                    'Drag the brightness slider to change the brightness of the Matter Light Bulb.',
+                    `Observe that **{LED}** changes its brightness level accordingly.`,
+                    'Tap the toggle again to turn off the Matter Light Bulb.',
+                    `Observe that **{LED}** turns off.`,
+                ],
+            },
         ],
     },
     {
@@ -241,6 +274,14 @@ export const controllingConfig: ControllingConfig[] = [
                 videoDeviceName:
                     'Temperature Sensor, Humidity Sensor, and Pressure Sensor',
             },
+            {
+                name: 'Home Assistant',
+                guide: [
+                    ...homeAssistantOpenDeviceSteps,
+                    'Tap the Matter Weather Station device that was previously paired to open the device page.',
+                    'Observe the measured values of the **Temperature**, **Humidity**, and **Pressure** sensors.\n&nbsp;  \nThe units depend on the unit system configured in Home Assistant.',
+                ],
+            },
         ],
     },
     {
@@ -289,6 +330,14 @@ export const controllingConfig: ControllingConfig[] = [
                 ],
                 video: '../resources/ecosystems/Google/usage/google_temp_usage.mp4',
                 videoDeviceName: 'Temperature Sensor',
+            },
+            {
+                name: 'Home Assistant',
+                guide: [
+                    ...homeAssistantOpenDeviceSteps,
+                    'Tap the Matter Temperature Sensor device that was previously paired to open the device page.',
+                    'Observe the simulated temperature of the **Temperature** sensor.\n&nbsp;  \nThe temperature reading will gradually increase from -20°C to 20°C in one-degree increments per each 10 seconds, repeating in a continuous loop. The unit depends on the unit system configured in Home Assistant.',
+                ],
             },
         ],
     },
@@ -358,6 +407,17 @@ export const controllingConfig: ControllingConfig[] = [
                 ],
                 video: '../resources/ecosystems/Google/usage/google_contact_usage.mp4',
                 videoDeviceName: 'Contact Sensor',
+            },
+            {
+                name: 'Home Assistant',
+                guide: [
+                    ...homeAssistantOpenDeviceSteps,
+                    'Tap the Matter Contact Sensor device that was previously paired to open the device page.',
+                    `Press and hold the **{BUTTON}** button.`,
+                    `Observe that **{LED}** turns on and the contact sensor in the **Home Assistant** app is shown as **Closed**.`,
+                    'Release the button.',
+                    `Observe that **{LED}** turns off and the contact sensor in the **Home Assistant** app is shown as **Open**.`,
+                ],
             },
         ],
     },
