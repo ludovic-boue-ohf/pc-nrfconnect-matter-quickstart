@@ -238,74 +238,76 @@ build_sample() {
     # Clean any previous temp build
     rm -rf "$build_dir"
     
-    # Build with west
+    # Build with west. Test the result directly: with "set -e", a failing
+    # command on its own line would stop the script without this message.
+    local -a west_args=(build -b "$board_name" -d "$build_dir" --sysbuild)
     if [ -n "$extra_args" ]; then
-        west build -b "$board_name" -d "$build_dir" --sysbuild -- $extra_args > "$build_dir.log" 2>&1
-    else
-        west build -b "$board_name" -d "$build_dir" --sysbuild > "$build_dir.log" 2>&1
+        # shellcheck disable=SC2206
+        west_args+=(-- $extra_args)
     fi
-    
-    if [ $? -ne 0 ]; then
+    if ! west "${west_args[@]}" > "$build_dir.log" 2>&1; then
         echo ""
         echo "Error building $sample_name for $board_name"
         echo "Check log: $build_dir.log"
         return 1
     fi
-    
+
     # Copy firmware files
     local dest_firmware_dir="$FIRMWARE_DIR/$firmware_subdir"
     mkdir -p "$dest_firmware_dir"
-    
+
     # Determine the output filename based on firmware subdir and sample
     # Special handling for weather_station on thingy53
     if [ "$sample_name" == "weather_station" ] && [ "$board_id" == "thingy53" ]; then
         local output_base="thingy53_matter_weather_station"
         # For thingy53 weather station, copy the zip file
-        if [ -f "$build_dir/dfu_application.zip" ]; then
-            cp "$build_dir/dfu_application.zip" "$dest_firmware_dir/${output_base}.zip"
-            echo "Copied: dfu_application.zip -> $dest_firmware_dir/${output_base}.zip" >> "$build_dir.log"
+        if [ ! -f "$build_dir/dfu_application.zip" ]; then
+            echo ""
+            echo "Error: dfu_application.zip not found for $sample_name on $board_name"
+            echo "Build kept in: $build_dir"
+            return 1
         fi
+        cp "$build_dir/dfu_application.zip" "$dest_firmware_dir/${output_base}.zip"
+        echo "Copied: dfu_application.zip -> $dest_firmware_dir/${output_base}.zip" >> "$build_dir.log"
     else
         local output_base="${board_id}_${sample_name}"
-        
-        # Copy application core hex
-        if [ -f "$build_dir/merged.hex" ]; then
-            cp "$build_dir/merged.hex" "$dest_firmware_dir/${output_base}.hex"
-            echo "" >> "$build_dir.log"
-        echo "Copied: merged.hex -> $dest_firmware_dir/${output_base}.hex" >> "$build_dir.log"
-    else
-        echo ""
-        echo "Warning: merged.hex not found for $sample_name on $board_name"
-    fi
-        
-        # Copy network core hex if applicable
+
+        # Merge the sysbuild images (MCUboot, application, factory data...)
+        # into one hex file per core. Recent SDKs no longer write merged.hex.
+        local -a merge_args=("$build_dir" "$dest_firmware_dir/${output_base}.hex")
         if [ "$has_cpunet" == "1" ]; then
-            if [ -f "$build_dir/merged_CPUNET.hex" ]; then
-                cp "$build_dir/merged_CPUNET.hex" "$dest_firmware_dir/${output_base}_CPUNET.hex"
-            echo "Copied: merged_CPUNET.hex -> $dest_firmware_dir/${output_base}_CPUNET.hex" >> "$build_dir.log"
-        else
-            echo ""
-            echo "Warning: merged_CPUNET.hex not found for $sample_name on $board_name"
+            merge_args+=(--cpunet "$dest_firmware_dir/${output_base}_CPUNET.hex")
         fi
+        if ! python3 "$SCRIPT_DIR/merge_sysbuild_hex.py" "${merge_args[@]}" >> "$build_dir.log" 2>&1; then
+            echo ""
+            echo "Error: could not create the firmware hex for $sample_name on $board_name"
+            echo "Check log: $build_dir.log (build kept in: $build_dir)"
+            return 1
         fi
     fi
-    
+
     # Copy factory data from first board only
     if [ "$first_board" == "1" ]; then
-        local factory_data_src="$build_dir/${sample_name}/zephyr/factory_data.hex"
-        if [ -f "$factory_data_src" ]; then
-            mkdir -p "$FACTORY_DATA_DIR"
-            cp "$factory_data_src" "$FACTORY_DATA_DIR/${sample_name}.hex"
-            echo "Copied: factory_data.hex -> $FACTORY_DATA_DIR/${sample_name}.hex" >> "$build_dir.log"
-        else
-            # Try alternate path
-            factory_data_src="$build_dir/matter_${sample_name}/zephyr/factory_data.hex"
-            if [ -f "$factory_data_src" ]; then
-                mkdir -p "$FACTORY_DATA_DIR"
-                cp "$factory_data_src" "$FACTORY_DATA_DIR/${sample_name}.hex"
-                echo "Copied: factory_data.hex -> $FACTORY_DATA_DIR/${sample_name}.hex" >> "$build_dir.log"
+        local factory_data_src=""
+        local candidate
+        for candidate in \
+            "$build_dir/matter_factory_data/zephyr/factory_data.hex" \
+            "$build_dir/${sample_name}/zephyr/factory_data.hex" \
+            "$build_dir/matter_${sample_name}/zephyr/factory_data.hex"; do
+            if [ -f "$candidate" ]; then
+                factory_data_src="$candidate"
+                break
             fi
+        done
+        if [ -z "$factory_data_src" ]; then
+            echo ""
+            echo "Error: factory_data.hex not found for $sample_name on $board_name"
+            echo "Build kept in: $build_dir"
+            return 1
         fi
+        mkdir -p "$FACTORY_DATA_DIR"
+        cp "$factory_data_src" "$FACTORY_DATA_DIR/${sample_name}.hex"
+        echo "Copied: $factory_data_src -> $FACTORY_DATA_DIR/${sample_name}.hex" >> "$build_dir.log"
     fi
     
     # Clean up build directory but keep log
