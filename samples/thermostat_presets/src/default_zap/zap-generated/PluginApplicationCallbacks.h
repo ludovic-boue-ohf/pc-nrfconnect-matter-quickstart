@@ -38,22 +38,22 @@ void MatterOperationalCredentialsPluginServerInitCallback();
 void MatterGroupKeyManagementPluginServerInitCallback();
 void MatterThermostatPluginServerInitCallback();
 
-#define MATTER_PLUGINS_INIT                                                                                            \
-	MatterIdentifyPluginServerInitCallback();                                                                      \
-	MatterGroupsPluginServerInitCallback();                                                                        \
-	MatterDescriptorPluginServerInitCallback();                                                                    \
-	MatterBindingPluginServerInitCallback();                                                                       \
-	MatterAccessControlPluginServerInitCallback();                                                                 \
-	MatterBasicInformationPluginServerInitCallback();                                                              \
-	MatterOtaSoftwareUpdateRequestorPluginServerInitCallback();                                                    \
-	MatterGeneralCommissioningPluginServerInitCallback();                                                          \
-	MatterNetworkCommissioningPluginServerInitCallback();                                                          \
-	MatterDiagnosticLogsPluginServerInitCallback();                                                                \
-	MatterGeneralDiagnosticsPluginServerInitCallback();                                                            \
-	MatterSoftwareDiagnosticsPluginServerInitCallback();                                                           \
-	MatterThreadNetworkDiagnosticsPluginServerInitCallback();                                                      \
-	MatterWiFiNetworkDiagnosticsPluginServerInitCallback();                                                        \
-	MatterAdministratorCommissioningPluginServerInitCallback();                                                    \
-	MatterOperationalCredentialsPluginServerInitCallback();                                                        \
-	MatterGroupKeyManagementPluginServerInitCallback();                                                            \
+#define MATTER_PLUGINS_INIT                                                                        \
+	MatterIdentifyPluginServerInitCallback();                                                  \
+	MatterGroupsPluginServerInitCallback();                                                    \
+	MatterDescriptorPluginServerInitCallback();                                                \
+	MatterBindingPluginServerInitCallback();                                                   \
+	MatterAccessControlPluginServerInitCallback();                                             \
+	MatterBasicInformationPluginServerInitCallback();                                          \
+	MatterOtaSoftwareUpdateRequestorPluginServerInitCallback();                                \
+	MatterGeneralCommissioningPluginServerInitCallback();                                      \
+	MatterNetworkCommissioningPluginServerInitCallback();                                      \
+	MatterDiagnosticLogsPluginServerInitCallback();                                            \
+	MatterGeneralDiagnosticsPluginServerInitCallback();                                        \
+	MatterSoftwareDiagnosticsPluginServerInitCallback();                                       \
+	MatterThreadNetworkDiagnosticsPluginServerInitCallback();                                  \
+	MatterWiFiNetworkDiagnosticsPluginServerInitCallback();                                    \
+	MatterAdministratorCommissioningPluginServerInitCallback();                                \
+	MatterOperationalCredentialsPluginServerInitCallback();                                    \
+	MatterGroupKeyManagementPluginServerInitCallback();                                        \
 	MatterThermostatPluginServerInitCallback();

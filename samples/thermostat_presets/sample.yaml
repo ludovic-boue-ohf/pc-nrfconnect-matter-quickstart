@@ -1,12 +1,12 @@
 sample:
-  description: Matter Thermostat sample
-  name: Matter Thermostat
+  description: Matter Thermostat sample with the Presets feature
+  name: Matter Thermostat with presets
 common:
   tags:
     - sysbuild
     - ci_samples_matter
 tests:
-  sample.matter.thermostat.debug:
+  sample.matter.thermostat_presets.debug:
     sysbuild: true
     build_only: true
     integration_platforms:
@@ -19,7 +19,7 @@ tests:
       - nrf54l15dk/nrf54l15/cpuapp
       - nrf54lm20dk/nrf54lm20b/cpuapp
       - nrf54lm20dk/nrf54lm20a/cpuapp
-  sample.matter.thermostat.nrf7002eb2.debug:
+  sample.matter.thermostat_presets.nrf7002eb2.debug:
     sysbuild: true
     build_only: true
     extra_args:
@@ -31,7 +31,7 @@ tests:
     platform_allow:
       - nrf54lm20dk/nrf54lm20b/cpuapp
       - nrf54lm20dk/nrf54lm20a/cpuapp
-  sample.matter.thermostat.release:
+  sample.matter.thermostat_presets.release:
     sysbuild: true
     build_only: true
     extra_args:
@@ -45,7 +45,7 @@ tests:
       - nrf54l15dk/nrf54l15/cpuapp
       - nrf54lm20dk/nrf54lm20b/cpuapp
       - nrf54lm20dk/nrf54lm20a/cpuapp
-  sample.matter.thermostat.nrf7002eb2.release:
+  sample.matter.thermostat_presets.nrf7002eb2.release:
     sysbuild: true
     build_only: true
     extra_args:
@@ -58,7 +58,7 @@ tests:
     platform_allow:
       - nrf54lm20dk/nrf54lm20b/cpuapp
       - nrf54lm20dk/nrf54lm20a/cpuapp
-  sample.matter.thermostat.tfm:
+  sample.matter.thermostat_presets.tfm:
     sysbuild: true
     build_only: true
     extra_args:

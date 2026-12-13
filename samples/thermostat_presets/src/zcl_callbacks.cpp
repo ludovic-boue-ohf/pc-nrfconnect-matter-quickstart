@@ -8,6 +8,7 @@
 #include "app_task.h"
 #include "temp_sensor_manager.h"
 #include "temperature_manager.h"
+#include "thermostat_delegate.h"
 
 #include <app-common/zap-generated/ids/Attributes.h>
 #include <app-common/zap-generated/ids/Clusters.h>
@@ -32,6 +33,7 @@ void MatterPostAttributeChangeCallback(const chip::app::ConcreteAttributePath &a
 		ChipLogProgress(Zcl, "Identify attribute ID: " ChipLogFormatMEI " Type: %u Value: %u, length %u",
 				ChipLogValueMEI(attributeId), type, *value, size);
 	} else if (clusterId == Thermostat::Id) {
+		Thermostat::PresetsDelegate::Instance().OnSetpointChanged(attributePath.mEndpointId, attributeId);
 		TemperatureManager::Instance().AttributeChangeHandler(attributePath.mEndpointId, attributeId, value,
 								      size);
 	}
